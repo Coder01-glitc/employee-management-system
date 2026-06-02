@@ -486,6 +486,10 @@
           <i class="fas fa-plus-circle"></i>
           <span>Post Job</span>
         </a>
+        <a class="sidebar-item" onclick="switchTab('applications')">
+    <i class="fas fa-file-alt"></i>
+    <span>Applications</span>
+</a>
         <a
           class="sidebar-item"
           onclick="switchTab('sites')"
@@ -616,6 +620,36 @@
             <tbody id="recentActivityBody"></tbody>
           </table>
         </div>
+        <!-- Applications Tab -->
+<div id="tab-applications"
+     class="tab-content"
+     style="display:none;">
+
+    <div class="page-header">
+        <h1 class="page-title">
+            Contractor Applications
+        </h1>
+    </div>
+
+    <table class="table-custom">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Project ID</th>
+                <th>Contractor Email</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="applicationTableBody">
+
+        </tbody>
+
+    </table>
+
+</div>
 
         <!-- Profile Tab -->
         <div id="tab-profile" class="tab-content" style="display: none">
@@ -898,9 +932,12 @@
           console.log(error);
         }
       }
-
       loadDashboardStats();
       loadRecentActivity();
+      loadApplications();
+
+
+      
       async function deleteJob(id) {
         const confirmDelete = confirm("Delete this job?");
 
@@ -913,6 +950,80 @@
         loadDashboardStats();
         loadRecentActivity();
       }
+      async function loadApplications() {
+
+    const response =
+        await fetch(
+            "http://localhost:8080/api/contractor/applications"
+        );
+
+    const applications =
+        await response.json();
+
+    let html = "";
+
+    applications.forEach(app => {
+
+        html += `
+        <tr>
+            <td>${app.id}</td>
+            <td>${app.companyJobId}</td>
+            <td>${app.contractorEmail}</td>
+            <td>${app.status}</td>
+
+            <td>
+
+                <button onclick="
+                    approveApplication(${app.id})
+                ">
+                    Approve
+                </button>
+
+                <button onclick="
+                    rejectApplication(${app.id})
+                ">
+                    Reject
+                </button>
+
+            </td>
+        </tr>
+        `;
+    });
+
+    document.getElementById(
+        "applicationTableBody"
+    ).innerHTML = html;
+}
+async function approveApplication(id){
+
+    await fetch(
+
+        `http://localhost:8080/api/contractor/applications/${id}/approve`,
+
+        {
+            method:"PUT"
+        }
+    );
+
+    loadApplications();
+
+    alert("Contractor Approved");
+}
+async function rejectApplication(id){
+
+    await fetch(
+
+        `http://localhost:8080/api/contractor/applications/${id}/reject`,
+
+        {
+            method:"PUT"
+        }
+    );
+
+    loadApplications();
+
+    alert("Contractor Rejected");
+}
     </script>
   </body>
 </html>

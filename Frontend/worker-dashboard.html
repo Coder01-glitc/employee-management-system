@@ -512,102 +512,29 @@
                 <span data-en="Latest Opportunities" data-hi="नवीनतम अवसर">Latest Opportunities</span>
             </div>
 
-            <div class="job-listing">
-                <div class="job-card">
-                    <div class="job-header">
-                        <div>
-                            <h4 class="job-title" data-en="Mason Required" data-hi="राजमिस्त्री की आवश्यकता">Mason Required</h4>
-                            <span class="badge-new" data-en="NEW" data-hi="नया">NEW</span>
-                        </div>
-                    </div>
-                    <div class="job-description" data-en="Experienced mason needed for residential project in Surat" data-hi="सूरत में आवासीय परियोजना के लिए अनुभवी राजमिस्त्री की आवश्यकता">
-                        Experienced mason needed for residential project in Surat
-                    </div>
-                    <div class="job-meta">
-                        <div class="job-meta-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span data-en="Surat" data-hi="सूरत">Surat</span>
-                        </div>
-                        <div class="job-meta-item">
-                            <i class="fas fa-indian-rupee-sign"></i>
-                            <span data-en="₹18,000/month" data-hi="₹18,000/माह">₹18,000/month</span>
-                        </div>
-                        <div class="job-meta-item">
-                            <i class="fas fa-briefcase"></i>
-                            <span data-en="Full-time" data-hi="पूर्णकालिक">Full-time</span>
-                        </div>
-                        <div class="job-meta-item">
-                            <i class="fas fa-clock"></i>
-                            <span data-en="2 hours ago" data-hi="2 घंटे पहले">2 hours ago</span>
-                        </div>
-                    </div>
-                    <div class="job-footer">
-                        <div class="job-salary" data-en="₹18,000" data-hi="₹18,000">₹18,000</div>
-                        <button class="btn-apply" onclick="handleApply(event)" data-en="Apply Now" data-hi="अभी आवेदन करें">Apply Now</button>
-                    </div>
-                </div>
+           <div class="job-listing" id="jobsContainer">
 
-                <div class="job-card">
-                    <div class="job-header">
-                        <div>
-                            <h4 class="job-title" data-en="Carpenter Needed" data-hi="बढ़ई की जरूरत">Carpenter Needed</h4>
-                        </div>
-                    </div>
-                    <div class="job-description" data-en="Skilled carpenter required for interior woodwork and furniture installation" data-hi="इंटीरियर वुडवर्क और फर्नीचर इंस्टॉलेशन के लिए कुशल बढ़ई की आवश्यकता">
-                        Skilled carpenter required for interior woodwork and furniture installation
-                    </div>
-                    <div class="job-meta">
-                        <div class="job-meta-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span data-en="Ahmedabad" data-hi="अहमदाबाद">Ahmedabad</span>
-                        </div>
-                        <div class="job-meta-item">
-                            <i class="fas fa-indian-rupee-sign"></i>
-                            <span data-en="₹15,000/month" data-hi="₹15,000/माह">₹15,000/month</span>
-                        </div>
-                        <div class="job-meta-item">
-                            <i class="fas fa-briefcase"></i>
-                            <span data-en="Part-time" data-hi="अंशकालिक">Part-time</span>
-                        </div>
-                        <div class="job-meta-item">
-                            <i class="fas fa-clock"></i>
-                            <span data-en="5 hours ago" data-hi="5 घंटे पहले">5 hours ago</span>
-                        </div>
-                    </div>
-                    <div class="job-footer">
-                        <div class="job-salary" data-en="₹15,000" data-hi="₹15,000">₹15,000</div>
-                        <button class="btn-apply" onclick="handleApply(event)" data-en="Apply Now" data-hi="अभी आवेदन करें">Apply Now</button>
-                    </div>
-                </div>
+</div>
+
+                
+    
+                
             </div>
         </div>
 
-        <!-- Applied Jobs Tab -->
-        <div id="tab-applied" class="tab-content">
-            <div class="page-header">
-                <h1 class="page-title" data-en="Applied Jobs" data-hi="आवेदन की गई नौकरियां">Applied Jobs</h1>
-            </div>
-            <div class="job-listing">
-                <div class="job-card">
-                    <div class="job-header">
-                        <div>
-                            <h4 class="job-title" data-en="Mason Required" data-hi="राजमिस्त्री की आवश्यकता">Mason Required</h4>
-                        </div>
-                        <span class="badge-new" style="background: #dbeafe; color: #0c2340;" data-en="PENDING" data-hi="लंबित">PENDING</span>
-                    </div>
-                    <div class="job-meta">
-                        <div class="job-meta-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span data-en="Surat" data-hi="सूरत">Surat</span>
-                        </div>
-                        <div class="job-meta-item">
-                            <i class="fas fa-clock"></i>
-                            <span data-en="Applied 2 days ago" data-hi="2 दिन पहले आवेदन किया">Applied 2 days ago</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    
+       <!-- Applied Jobs Tab -->
+<div id="tab-applied" class="tab-content">
+
+    <div class="page-header">
+        <h1 class="page-title" >Applied Jobs</h1>
+    </div>
+
+    <div class="job-listing" id="appliedJobsContainer">
+
+    </div>
+
+</div>
 
         <!-- Saved Jobs Tab -->
         <div id="tab-saved" class="tab-content">
@@ -776,6 +703,260 @@
             window.location.href = '/';
         }
     }
+   async function loadAvailableJobs() {
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:8080/api/worker-jobs"
+        );
+
+        const jobs = await response.json();
+
+        let html = "";
+
+        jobs.forEach(job => {
+
+            html += `
+
+            <div class="job-card">
+
+                <div class="job-header">
+
+                    <div>
+                        <h4 class="job-title">
+                            ${job.jobTitle}
+                        </h4>
+
+                        <span class="badge-new">
+                            NEW
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="job-description">
+                    ${job.workerType}
+                </div>
+
+                <div class="job-meta">
+
+                    <div class="job-meta-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>${job.location}</span>
+                    </div>
+
+                    <div class="job-meta-item">
+                        <i class="fas fa-users"></i>
+                        <span>
+                            ${job.workersRequired}
+                            Workers Needed
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="job-footer">
+
+                    <div class="job-salary">
+                        ₹${job.salaryPerDay}/day
+                    </div>
+
+                    <button
+                        class="btn-apply"
+                        onclick="applyForJob(${job.id})">
+
+                        Apply Now
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            `;
+        });
+
+        document.getElementById(
+            "jobsContainer"
+        ).innerHTML = html;
+
+    } catch(error) {
+
+        console.error(error);
+
+    }
+}
+async function applyForJob(jobId){
+
+    const application = {
+
+        workerJobId: jobId,
+
+        workerEmail:
+            localStorage.getItem("email")
+    };
+
+    const response = await fetch(
+
+        "http://localhost:8080/api/worker/apply",
+
+        {
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body: JSON.stringify(application)
+        }
+    );
+
+    if(response.ok){
+
+        alert(
+            "Application Submitted"
+        );
+
+    }else{
+
+      alert("Application Submitted");
+
+loadAvailableJobs();
+    }
+}
+async function loadAppliedJobs() {
+
+    try {
+
+        const email =
+            localStorage.getItem("email");
+
+        const response =
+            await fetch(
+                `http://localhost:8080/api/worker/applications/${email}`
+            );
+
+        const applications =
+            await response.json();
+
+        console.log("Applications:", applications);
+
+        if(!Array.isArray(applications)){
+
+            console.error(
+                "Applications is not an array"
+            );
+
+            return;
+        }
+
+        const jobsResponse =
+            await fetch(
+                "http://localhost:8080/api/worker-jobs"
+            );
+
+        const jobs =
+            await jobsResponse.json();
+
+        let html = "";
+
+        applications.forEach(app => {
+
+            const job = jobs.find(
+                j => Number(j.id) === Number(app.workerJobId)
+            );
+
+            if(job){
+
+                html += `
+
+                <div class="job-card">
+
+                    <div class="job-header">
+
+                        <div>
+
+                            <h4 class="job-title">
+                                ${job.jobTitle}
+                            </h4>
+
+                        </div>
+
+                        <span class="badge-new"
+                            style="
+                                background:#dbeafe;
+                                color:#1d4ed8;
+                            ">
+
+                            ${app.status}
+
+                        </span>
+
+                    </div>
+
+                    <div class="job-description">
+                        ${job.workerType}
+                    </div>
+
+                    <div class="job-meta">
+
+                        <div class="job-meta-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${job.location}</span>
+                        </div>
+
+                        <div class="job-meta-item">
+                            <i class="fas fa-rupee-sign"></i>
+                            <span>
+                                ₹${job.salaryPerDay}/day
+                            </span>
+                        </div>
+
+                        <div class="job-meta-item">
+                            <i class="fas fa-users"></i>
+                            <span>
+                                ${job.workersRequired}
+                                Workers Needed
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                `;
+            }
+
+        });
+
+        if(html === ""){
+
+            html = `
+
+            <div class="job-card">
+
+                <h4 class="job-title">
+                    No Applied Jobs Yet
+                </h4>
+
+            </div>
+
+            `;
+        }
+
+        document.getElementById(
+            "appliedJobsContainer"
+        ).innerHTML = html;
+
+    } catch(error){
+
+        console.error(error);
+
+    }
+}
+loadAvailableJobs();
+loadAppliedJobs();
 </script>
 </body>
 </html>

@@ -26,11 +26,39 @@ public class ContractorApplicationController {
         return contractorApplicationRepository.save(application);
     }
 
-    // View All Applications
+    // GET ALL APPLICATIONS
     @GetMapping("/applications")
     public List<ContractorApplication> getApplications() {
-
         return contractorApplicationRepository.findAll();
     }
 
+    // APPROVE APPLICATION
+    @PutMapping("/applications/{id}/approve")
+    public ContractorApplication approveApplication(
+            @PathVariable Long id) {
+
+        ContractorApplication application =
+                contractorApplicationRepository.findById(id)
+                        .orElseThrow(() ->
+                                new RuntimeException("Application Not Found"));
+
+        application.setStatus("APPROVED");
+
+        return contractorApplicationRepository.save(application);
+    }
+
+    // REJECT APPLICATION
+    @PutMapping("/applications/{id}/reject")
+    public ContractorApplication rejectApplication(
+            @PathVariable Long id) {
+
+        ContractorApplication application =
+                contractorApplicationRepository.findById(id)
+                        .orElseThrow(() ->
+                                new RuntimeException("Application Not Found"));
+
+        application.setStatus("REJECTED");
+
+        return contractorApplicationRepository.save(application);
+    }
 }

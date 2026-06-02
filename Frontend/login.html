@@ -574,6 +574,8 @@
 
         localStorage.setItem("role", data.role);
 
+        localStorage.setItem("email", email );
+
         if (data.role === "WORKER") {
           window.location.href = "worker-dashboard.html";
         } else if (data.role === "CONTRACTOR") {

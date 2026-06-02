@@ -598,30 +598,8 @@
                 <span data-en="Recent Jobs" data-hi="हाल की नौकरियां">Recent Jobs</span>
             </div>
 
-            <div class="jobs-list">
-                <div class="job-item">
-                    <div class="job-info">
-                        <h4 data-en="Mason Required" data-hi="राजमिस्त्री की आवश्यकता">Mason Required</h4>
-                        <div class="job-meta">
-                            <span><i class="fas fa-map-marker-alt"></i> <span data-en="Surat" data-hi="सूरत">Surat</span></span>
-                            <span><i class="fas fa-inr"></i> <span data-en="₹18,000/month" data-hi="₹18,000/माह">₹18,000/month</span></span>
-                            <span><i class="fas fa-clock"></i> <span data-en="Posted 2 days ago" data-hi="2 दिन पहले पोस्ट किया">Posted 2 days ago</span></span>
-                        </div>
-                    </div>
-                    <div class="job-status status-active" data-en="Active" data-hi="सक्रिय">Active</div>
-                </div>
-                <div class="job-item">
-                    <div class="job-info">
-                        <h4 data-en="Carpenter Needed" data-hi="बढ़ई की जरूरत">Carpenter Needed</h4>
-                        <div class="job-meta">
-                            <span><i class="fas fa-map-marker-alt"></i> <span data-en="Ahmedabad" data-hi="अहमदाबाद">Ahmedabad</span></span>
-                            <span><i class="fas fa-inr"></i> <span data-en="₹15,000/month" data-hi="₹15,000/माह">₹15,000/month</span></span>
-                            <span><i class="fas fa-clock"></i> <span data-en="Posted 5 days ago" data-hi="5 दिन पहले पोस्ट किया">Posted 5 days ago</span></span>
-                        </div>
-                    </div>
-                    <div class="job-status status-active" data-en="Active" data-hi="सक्रिय">Active</div>
-                </div>
-            </div>
+          
+                
         </div>
 <!-- Available Projects Tab -->
 <div id="tab-projects" class="tab-content" style="display:none;">
@@ -666,22 +644,22 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label data-en="Job Title" data-hi="नौकरी का शीर्षक">Job Title</label>
-                            <input type="text" class="form-control" placeholder="e.g., Mason, Carpenter" data-placeholder-en="e.g., Mason, Carpenter" data-placeholder-hi="जैसे, राजमिस्त्री, बढ़ई" required>
+                            <input type="text" id="jobTitle" class="form-control" placeholder="e.g., Mason, Carpenter" data-placeholder-en="e.g., Mason, Carpenter" data-placeholder-hi="जैसे, राजमिस्त्री, बढ़ई" required>
                         </div>
                         <div class="form-group">
                             <label data-en="Salary/Monthly" data-hi="वेतन/मासिक">Salary/Monthly</label>
-                            <input type="number" class="form-control" placeholder="₹" data-placeholder-en="₹" data-placeholder-hi="₹" required>
+                            <input type="number"   id="salaryPerDay" class="form-control" placeholder="₹" data-placeholder-en="₹" data-placeholder-hi="₹" required>
                         </div>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
                             <label data-en="Location" data-hi="स्थान">Location</label>
-                            <input type="text" class="form-control" placeholder="City name" data-placeholder-en="City name" data-placeholder-hi="शहर का नाम" required>
+                            <input type="text"  id="location" class="form-control" placeholder="City name" data-placeholder-en="City name" data-placeholder-hi="शहर का नाम" required>
                         </div>
                         <div class="form-group">
                             <label data-en="Workers Needed" data-hi="श्रमिकों की आवश्यकता">Workers Needed</label>
-                            <input type="number" class="form-control" placeholder="Number of workers" data-placeholder-en="Number of workers" data-placeholder-hi="श्रमिकों की संख्या" required>
+                            <input type="number"  id="workersRequired" class="form-control" placeholder="Number of workers" data-placeholder-en="Number of workers" data-placeholder-hi="श्रमिकों की संख्या" required>
                         </div>
                     </div>
 
@@ -693,7 +671,7 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label data-en="Skills Required" data-hi="आवश्यक कौशल">Skills Required</label>
-                            <input type="text" class="form-control" placeholder="e.g., Masonry, Concrete work" data-placeholder-en="e.g., Masonry, Concrete work" data-placeholder-hi="जैसे, बिछाने, कंक्रीट का काम" required>
+                            <input type="text"  id="workerType" class="form-control" placeholder="e.g., Masonry, Concrete work" data-placeholder-en="e.g., Masonry, Concrete work" data-placeholder-hi="जैसे, बिछाने, कंक्रीट का काम" required>
                         </div>
                         <div class="form-group">
                             <label data-en="Experience Required" data-hi="आवश्यक अनुभव">Experience Required</label>
@@ -704,7 +682,19 @@
                             </select>
                         </div>
                     </div>
-
+<div style="margin-top:20px;">
+    <button type="submit"
+            style="
+                background:#2563eb;
+                color:white;
+                padding:12px 25px;
+                border:none;
+                border-radius:8px;
+                cursor:pointer;
+                font-size:16px;">
+        Post Worker Job
+    </button>
+</div>
                     <button type="submit" class="btn-primary-custom" style="width: 100%;" data-en="Post Job" data-hi="नौकरी पोस्ट करें">Post Job</button>
                 </form>
             </div>
@@ -912,11 +902,69 @@
     }
 }
 
-    function handlePostJob(event) {
-        event.preventDefault();
-        alert(currentLanguage === 'en' ? 'Job posted successfully!' : 'नौकरी सफलतापूर्वक पोस्ट की गई!');
-        switchTab('dashboard');
+  async function handlePostJob(event) {
+
+    event.preventDefault();
+
+    const job = {
+
+        contractorEmail:
+            localStorage.getItem("email"),
+
+        jobTitle:
+            document.getElementById("jobTitle").value,
+
+        workerType:
+            document.getElementById("workerType").value,
+
+        location:
+            document.getElementById("location").value,
+
+        workersRequired:
+            parseInt(
+                document.getElementById(
+                    "workersRequired"
+                ).value
+            ),
+
+        salaryPerDay:
+            parseFloat(
+                document.getElementById(
+                    "salaryPerDay"
+                ).value
+            )
+    };
+
+    const response = await fetch(
+
+        "http://localhost:8080/api/worker-jobs",
+
+        {
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body: JSON.stringify(job)
+        }
+    );
+
+    if(response.ok){
+
+        alert(
+            "Worker Job Posted Successfully"
+        );
+
+        switchTab("jobs");
+
+    }else{
+
+        alert(
+            "Failed To Post Worker Job"
+        );
     }
+}
 
     function handleLogout() {
         if (confirm(currentLanguage === 'en' ? 'Are you sure you want to logout?' : 'क्या आप निश्चित हैं कि आप लॉगआउट करना चाहते हैं?')) {
