@@ -40,4 +40,22 @@ public class WorkerApplicationController {
                         email.equals(app.getWorkerEmail()))
                 .toList();
     }
+    @GetMapping("/all")
+    public List<WorkerApplication> getAllApplications() {
+
+        return repository.findAll();
+    }
+    @PutMapping("/{id}/{status}")
+    public WorkerApplication updateStatus(
+            @PathVariable Long id,
+            @PathVariable String status) {
+
+        WorkerApplication application =
+                repository.findById(id)
+                        .orElseThrow();
+
+        application.setStatus(status);
+
+        return repository.save(application);
+    }
 }

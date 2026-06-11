@@ -469,7 +469,6 @@
 
 <div class="dashboard-container">
     <!-- Sidebar -->
-    <!-- Sidebar -->
 <div class="sidebar">
 
     <div class="sidebar-section-title"
@@ -502,6 +501,17 @@
             My Applications
         </span>
     </a>
+
+<a class="sidebar-item"
+   onclick="switchTab('worker-applications')">
+
+    <i class="fas fa-users"></i>
+
+    <span>
+        Worker Applications
+    </span>
+
+</a>
 
     <a class="sidebar-item"
        onclick="switchTab('jobs')">
@@ -750,6 +760,38 @@
     </div>
 
 </div>
+<div id="tab-worker-applications"
+     class="tab-content"
+     style="display:none;">
+
+    <h2>Worker Applications</h2>
+
+    <table class="table-custom">
+
+        <thead>
+
+            <tr>
+
+                <th>Worker Email</th>
+
+                <th>Worker Job ID</th>
+
+                <th>Status</th>
+
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="workerApplicationsTable">
+
+        </tbody>
+
+    </table>
+
+</div>
+
         <!-- Profile Tab -->
         <div id="tab-profile" class="tab-content" style="display: none;">
             <div class="page-header">
@@ -956,7 +998,7 @@
             "Worker Job Posted Successfully"
         );
 
-        switchTab("jobs");
+       switchTab("dashboard");
 
     }else{
 
@@ -1047,6 +1089,88 @@ async function applyForProject(jobId) {
         );
     }
 }
+async function loadWorkerApplications() {
+
+    const response =
+        await fetch(
+            "http://localhost:8080/api/worker/all"
+        );
+
+    const applications =
+        await response.json();
+
+    let html = "";
+
+    applications.forEach(app => {
+
+        html += `
+
+        <tr>
+
+            <td>
+                ${app.workerEmail}
+            </td>
+
+            <td>
+                ${app.workerJobId}
+            </td>
+
+            <td>
+                ${app.status}
+            </td>
+
+            <td>
+
+                <button
+                    onclick="
+                    updateWorkerStatus(
+                        ${app.id},
+                        'APPROVED'
+                    )">
+
+                    Approve
+
+                </button>
+
+                <button
+                    onclick="
+                    updateWorkerStatus(
+                        ${app.id},
+                        'REJECTED'
+                    )">
+
+                    Reject
+
+                </button>
+
+            </td>
+
+        </tr>
+
+        `;
+    });
+
+    document.getElementById(
+        "workerApplicationsTable"
+    ).innerHTML = html;
+}
+async function updateWorkerStatus(
+    id,
+    status
+){
+
+    await fetch(
+
+        `http://localhost:8080/api/worker/${id}/${status}`,
+
+        {
+            method:"PUT"
+        }
+    );
+
+    loadWorkerApplications();
+}
+loadWorkerApplications();
 </script>
 
 </body>
