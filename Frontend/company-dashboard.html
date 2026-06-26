@@ -721,6 +721,9 @@
       </div>
     </div>
 
+    <script src="js/config.js"></script>
+
+
     <script>
       const translations = {
         en: {
@@ -866,7 +869,7 @@
       async function loadDashboardStats() {
         try {
           const response = await fetch(
-            "http://localhost:8080/api/company/stats",
+            `${API_BASE_URL}/api/company/stats`,
           );
 
           const stats = await response.json();
@@ -886,7 +889,7 @@
       async function loadRecentActivity() {
         try {
           const response = await fetch(
-            "http://localhost:8080/api/company/jobs",
+            `${API_BASE_URL}/api/company/jobs`,
           );
 
           const jobs = await response.json();
@@ -943,7 +946,7 @@
 
         if (!confirmDelete) return;
 
-        await fetch(`http://localhost:8080/api/company/jobs/${id}`, {
+        await fetch(`${API_BASE_URL}/api/company/jobs/${id}`, {
           method: "DELETE",
         });
 
@@ -954,7 +957,7 @@
 
     const response =
         await fetch(
-            "http://localhost:8080/api/contractor/applications"
+            `${API_BASE_URL}/api/contractor/applications`
         );
 
     const applications =
@@ -998,7 +1001,7 @@ async function approveApplication(id){
 
     await fetch(
 
-        `http://localhost:8080/api/contractor/applications/${id}/approve`,
+        `${API_BASE_URL}/api/contractor/applications/${id}/approve`,
 
         {
             method:"PUT"
@@ -1013,7 +1016,7 @@ async function rejectApplication(id){
 
     await fetch(
 
-        `http://localhost:8080/api/contractor/applications/${id}/reject`,
+        `${API_BASE_URL}/api/contractor/applications/${id}/reject`,
 
         {
             method:"PUT"

@@ -14,9 +14,13 @@ public class JwtUtil {
 
     // Secret key
 
-    private static final String SECRET =
+    // Secret key — set the JWT_SECRET environment variable in production.
+    // Falls back to a dev-only value so local runs still work without extra setup.
 
-            "mysecretkeymysecretkeymysecretkey12";
+    private static final String SECRET =
+            System.getenv("JWT_SECRET") != null
+                    ? System.getenv("JWT_SECRET")
+                    : "dev-only-secret-do-not-use-in-production-12345";
 
     // Generate key
 

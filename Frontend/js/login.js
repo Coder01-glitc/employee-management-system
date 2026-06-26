@@ -7,7 +7,7 @@ async function login() {
         document.getElementById("password").value;
 
     const response = await fetch(
-        "http://localhost:8080/api/login",
+        `${API_BASE_URL}/api/login`,
         {
             method: "POST",
 

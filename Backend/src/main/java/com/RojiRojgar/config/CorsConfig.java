@@ -12,9 +12,18 @@ public class CorsConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
 
+        // FRONTEND_URL should be set in production (e.g. your Netlify/Vercel URL).
+        // Local dev origin (127.0.0.1:5500, the VS Code "Live Server" default) is
+        // always allowed too, so this keeps working without any setup locally.
+        String frontendUrl = System.getenv("FRONTEND_URL");
+
         registry.addMapping("/**")
 
-                .allowedOrigins("http://127.0.0.1:5500")
+                .allowedOrigins(
+                        frontendUrl != null
+                                ? new String[]{"http://127.0.0.1:5500", frontendUrl}
+                                : new String[]{"http://127.0.0.1:5500"}
+                )
 
                 .allowedMethods("*")
 

@@ -127,8 +127,10 @@ button:hover{
 
 </div>
 
-<script>
+<script src="js/config.js"></script>
 
+
+<script>
 document
 .getElementById("jobForm")
 .addEventListener("submit", async function(e){
@@ -154,7 +156,7 @@ document
     try{
 
         const response = await fetch(
-            "http://localhost:8080/api/company/jobs",
+            `${API_BASE_URL}/api/company/jobs`,
             {
                 method:"POST",
                 headers:{

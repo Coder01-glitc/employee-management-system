@@ -817,6 +817,9 @@
     </div>
 </div>
 
+<script src="js/config.js"></script>
+
+
 <script>
     const translations = {
         en: {
@@ -979,7 +982,7 @@
 
     const response = await fetch(
 
-        "http://localhost:8080/api/worker-jobs",
+        `${API_BASE_URL}/api/worker-jobs`,
 
         {
             method:"POST",
@@ -1017,7 +1020,7 @@
 
     const response =
         await fetch(
-            "http://localhost:8080/api/company/jobs"
+            `${API_BASE_URL}/api/company/jobs`
         );
 
     const jobs =
@@ -1063,7 +1066,7 @@ async function applyForProject(jobId) {
 
     const response = await fetch(
 
-        "http://localhost:8080/api/contractor/apply",
+        `${API_BASE_URL}/api/contractor/apply`,
 
         {
             method: "POST",
@@ -1093,7 +1096,7 @@ async function loadWorkerApplications() {
 
     const response =
         await fetch(
-            "http://localhost:8080/api/worker/all"
+            `${API_BASE_URL}/api/worker/all`
         );
 
     const applications =
@@ -1161,7 +1164,7 @@ async function updateWorkerStatus(
 
     await fetch(
 
-        `http://localhost:8080/api/worker/${id}/${status}`,
+        `${API_BASE_URL}/api/worker/${id}/${status}`,
 
         {
             method:"PUT"

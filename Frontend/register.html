@@ -703,6 +703,9 @@
       </div>
     </div>
 
+    <script src="js/config.js"></script>
+
+
     <script>
       const translations = {
         en: {
@@ -845,7 +848,7 @@ async function verifyOtp() {
 
         const response = await fetch(
 
-            "http://localhost:8080/api/verify-otp",
+            `${API_BASE_URL}/api/verify-otp`,
 
             {
 
@@ -923,7 +926,7 @@ async function verifyOtp() {
       const role = document.querySelector('select[name="role"]').value;
 
       try {
-        const response = await fetch("http://localhost:8080/api/send-otp", {
+        const response = await fetch(`${API_BASE_URL}/api/send-otp`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -972,7 +975,7 @@ async function verifyOtp() {
       const otp = document.getElementById("otpHidden").value;
 
       try {
-        const response = await fetch("http://localhost:8080/api/register", {
+        const response = await fetch(`${API_BASE_URL}/api/register`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

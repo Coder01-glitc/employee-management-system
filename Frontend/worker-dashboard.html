@@ -572,6 +572,9 @@
     </div>
 </div>
 
+<script src="js/config.js"></script>
+
+
 <script>
     const translations = {
         en: {
@@ -708,7 +711,7 @@
     try {
 
         const response = await fetch(
-            "http://localhost:8080/api/worker-jobs"
+            `${API_BASE_URL}/api/worker-jobs`
         );
 
         const jobs = await response.json();
@@ -799,7 +802,7 @@ async function applyForJob(jobId){
 
     const response = await fetch(
 
-        "http://localhost:8080/api/worker/apply",
+        `${API_BASE_URL}/api/worker/apply`,
 
         {
             method:"POST",
@@ -834,7 +837,7 @@ async function loadAppliedJobs() {
 
         const response =
             await fetch(
-                `http://localhost:8080/api/worker/applications/${email}`
+                `${API_BASE_URL}/api/worker/applications/${email}`
             );
 
         const applications =
@@ -853,7 +856,7 @@ async function loadAppliedJobs() {
 
         const jobsResponse =
             await fetch(
-                "http://localhost:8080/api/worker-jobs"
+                `${API_BASE_URL}/api/worker-jobs`
             );
 
         const jobs =
